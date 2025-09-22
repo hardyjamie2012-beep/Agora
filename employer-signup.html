@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="global.css" />
+
+  <style>.signup-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+.logo-container {
+  align-self: flex-start;
+  margin-left: 80px;
+  margin-bottom: 40px;
+}
+
+.signup-box {
+  border: 1px solid white;
+  border-radius: 12px;
+  padding: 40px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+}
+
+ .signup-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.625rem;
+            background: linear-gradient(135deg, #64D8CB, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+.signup-form input {
+  width: 95%;
+  max-width: 700px;
+  padding: 10px;
+  margin-bottom: 16px;
+  background: transparent;
+  border: 1px solid #64D8CB;
+  border-radius: 6px;
+  color: white;
+  font-size: 16px;
+}
+
+.password-wrapper {
+ position: relative;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 5px;
+  margin-bottom: 10px;
+  top: 38%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #64D8CB;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.toggle-confirmpassword {
+position: absolute;
+  right: 5px;
+  margin-bottom: 10px;
+  top: 20%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #64D8CB;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:hover {
+  -webkit-box-shadow: 0 0 0 1000px #111827 inset !important; 
+  -webkit-text-fill-color: #f5f5f5 !important; 
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+
+
+.signup-form .last-input {
+  margin-bottom: 64px; 
+}
+
+.account-text {
+  color: white;
+  margin-top: 24px;
+  font-size: 16px;
+}
+
+.signin-wrapper {
+  margin-top: 12px;
+}
+
+.error-message {
+  color: #ff6b6b;
+  font-size: 14px;
+  margin-top: 5px;
+  text-align: left;
+}
+
+</style>
+ 
+
+
+
+</head>
+
+
+<body>
+  <div class="signup-page">
+    <div class="logo-container">
+      <div class="logo">🏛️ Agora</div>
+    </div>
+
+    <div class="signup-box">
+      <h1 class="signup-title">Agora</h1>
+      <p class="subtitle">Skip the applications. Search smarter, hire faster.</p>
+
+      <form class="signup-form" id="signup-form">
+        <input type="email" placeholder="Email Address" required />
+        <input type="text" placeholder="Full Name" required />
+        <input type="text" placeholder="Business Name" required />
+<div class="password-wrapper">
+    <input type="password" id="password" placeholder="Password" required />
+    <button type="button" class="toggle-password">Show</button>
+  </div>
+ <div class="password-wrapper">
+    <input type="password" id="confirm-password" placeholder="Confirm Password" required class="last-input" />
+    <button type="button" class="toggle-confirmpassword">Show</button>
+      <p id="password-error" class="error-message"></p>
+  </div>
+        <button type="submit" class="button">Create Account</button>
+      </form>
+
+      <p class="account-text">Have An Account?</p>
+      <div class="signin-wrapper">
+        <a href="employer-signin.html" class="button">Sign in</a>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+  <script>
+    // Handle form submission and redirect
+    document.getElementById('signup-form').addEventListener('submit', function(e) {
+      e.preventDefault(); // Prevent default form submission
+      
+      // Get form values
+      const email = this.querySelector('input[type="email"]').value;
+      const fullName = this.querySelectorAll('input[type="text"]')[0].value;
+      const businessName = this.querySelectorAll('input[type="text"]')[1].value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+      const errorElement = document.getElementById('password-error');
+      
+      // Clear previous error messages
+      errorElement.textContent = '';
+      
+      // Basic validation
+      if (!email || !fullName || !businessName || !password || !confirmPassword) {
+        alert('Please fill in all fields');
+        return;
+      }
+      
+      // Password confirmation validation
+      if (password !== confirmPassword) {
+        errorElement.textContent = 'Passwords do not match';
+        return;
+      }
+      
+      // Password strength validation (optional)
+      if (password.length < 6) {
+        errorElement.textContent = 'Password must be at least 6 characters long';
+        return;
+      }
+      
+      // Here you can add your registration logic
+      // For now, we'll just redirect to employer_dashboard.html
+      window.location.href = 'employer_dashboard.html';
+    });
+  </script>
+</body>
+</html>

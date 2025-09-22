@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Backend Data Manager - Agora</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      padding: 20px;
+    }
+
+    h1, h2 {
+      color: #333;
+    }
+
+    .section {
+      background-color: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-row input, .form-row select {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      flex: 1;
+      min-width: 120px;
+    }
+
+    button {
+      padding: 8px 16px;
+      margin: 5px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-add { background-color: #4CAF50; color: white; }
+    .btn-clear { background-color: #f44336; color: white; }
+    .btn-delete { background-color: #ff9800; color: white; padding: 4px 8px; font-size: 12px; }
+
+    .candidate-list {
+      max-height: 400px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    .candidate-item {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .candidate-info {
+      flex: 1;
+    }
+
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .skill-tag {
+      background-color: #e0e0e0;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Backend Data Manager</h1>
+  
+  <div class="section">
+    <h2>Add New Candidate</h2>
+    <form id="candidateForm">
+      <div class="form-row">
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="text" id="title" placeholder="Job Title" required>
+        <input type="number" id="experience" placeholder="Years Experience" min="0" max="50" required>
+      </div>
+      
+      <div class="form-row">
+        <select id="education" required>
+          <option value="">Select Education</option>
+          <option value="GCSE">GCSE</option>
+          <option value="A Level">A Level</option>
+          <option value="Bachelors">Bachelors</option>
+          <option value="Masters">Masters</option>
+        </select>
+        
+        <select id="employment" required>
+          <option value="">Employment Type</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Contract">Contract</option>
+          <option value="Remote">Remote</option>
+        </select>
+        
+        <input type="text" id="salary" placeholder="Salary (e.g., £45,000)" required>
+      </div>
+      
+      <div class="form-row">
+        <select id="skillSelect" onchange="addSkill()">
+          <option value="">Add Skills...</option>
+          <option value="Communication">Communication</option>
+          <option value="Timekeeping">Timekeeping</option>
+          <option value="Teamwork">Teamwork</option>
+          <option value="Problem Solving">Problem Solving</option>
+          <option value="Leadership">Leadership</option>
+          <option value="Customer Service">Customer Service</option>
+          <option value="Adaptability">Adaptability</option>
+          <option value="Initiative">Initiative</option>
+        </select>
+      </div>
+      
+      <div class="skills-container" id="selectedSkills"></div>
+      
+      <button type="submit" class="btn-add">Add Candidate</button>
+      <button type="button" onclick="clearForm()" class="btn-clear">Clear Form</button>
+    </form>
+  </div>
+
+  <div class="section">
+    <h2>Current Candidates (<span id="candidateCount">0</span>)</h2>
+    <button onclick="clearAllData()" class="btn-clear">Clear All Data</button>
+    
+    <div class="candidate-list" id="candidateList"></div>
+  </div>
+
+<script>
+let selectedSkills = [];
+
+// Education and experience rating functions (matching the results page exactly)
+const educationRatings = {
+  'GCSE': 2,
+  'A Level': 3,
+  'Bachelors': 4,
+  'Masters': 5
+};
+
+function getExperienceRating(years) {
+  if (years >= 8) return 5;
+  if (years >= 6) return 4;
+  if (years >= 4) return 3;
+  if (years >= 2) return 2;
+  return 1;
+}
+
+// Load candidates from localStorage or use default data
+function loadCandidates() {
+  const stored = localStorage.getItem('candidateDatabase');
+  if (stored) {
+    return JSON.parse(stored);
+  }
+  
+  // Default data that matches the results page exactly
+  return [
+    {
+      id: 1,
+      name: "Sarah Johnson",
+      title: "Senior Product Designer",
+      experience: 6,
+      experienceRating: 5,
+      education: "Masters",
+      educationRating: 5,
+      employment: "Full-time",
+      skills: ["Communication", "Leadership", "Problem Solving"],
+      salary: "£65,000"
+    },
+    {
+      id: 2,
+      name: "Marcus Chen",
+      title: "UX/UI Designer", 
+      experience: 4,
+      experienceRating: 4,
+      education: "Bachelors",
+      educationRating: 4,
+      employment: "Remote",
+      skills: ["Communication", "Teamwork", "Adaptability"],
+      salary: "£45,000"
+    },
+    {
+      id: 3,
+      name: "Emma Thompson",
+      title: "Product Design Lead",
+      experience: 8,
+      experienceRating: 5,
+      education: "Masters",
+      educationRating: 5,
+      employment: "Full-time",
+      skills: ["Leadership", "Problem Solving", "Initiative"],
+      salary: "£75,000"
+    },
+    {
+      id: 4,
+      name: "James Wilson",
+      title: "Junior Designer",
+      experience: 2,
+      experienceRating: 2,
+      education: "Bachelors",
+      educationRating: 4,
+      employment: "Full-time",
+      skills: ["Communication", "Teamwork"],
+      salary: "£32,000"
+    },
+    {
+      id: 5,
+      name: "Priya Patel",
+      title: "Senior UX Designer",
+      experience: 7,
+      experienceRating: 5,
+      education: "Masters",
+      educationRating: 5,
+      employment: "Contract",
+      skills: ["Problem Solving", "Leadership", "Initiative"],
+      salary: "£500/day"
+    }
+  ];
+}
+
+let candidateDatabase = loadCandidates();
+
+// Save to localStorage
+function saveCandidates() {
+  localStorage.setItem('candidateDatabase', JSON.stringify(candidateDatabase));
+}
+
+// Skills management
+function addSkill() {
+  const select = document.getElementById('skillSelect');
+  const skill = select.value;
+  
+  if (skill && !selectedSkills.includes(skill)) {
+    selectedSkills.push(skill);
+    renderSkills();
+    select.value = '';
+  }
+}
+
+function removeSkill(skill) {
+  selectedSkills = selectedSkills.filter(s => s !== skill);
+  renderSkills();
+}
+
+function renderSkills() {
+  const container = document.getElementById('selectedSkills');
+  container.innerHTML = selectedSkills.map(skill => 
+    `<span class="skill-tag">${skill} <button onclick="removeSkill('${skill}')" style="background:none;border:none;color:red;cursor:pointer;">×</button></span>`
+  ).join('');
+}
+
+// Form handling
+document.getElementById('candidateForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const experience = parseInt(document.getElementById('experience').value);
+  const education = document.getElementById('education').value;
+  
+  const newCandidate = {
+    id: Date.now(),
+    name: document.getElementById('name').value,
+    title: document.getElementById('title').value,
+    experience: experience,
+    experienceRating: getExperienceRating(experience),
+    education: education,
+    educationRating: educationRatings[education],
+    employment: document.getElementById('employment').value,
+    skills: [...selectedSkills],
+    salary: document.getElementById('salary').value
+  };
+  
+  if (selectedSkills.length === 0) {
+    alert('Please add at least one skill');
+    return;
+  }
+  
+  candidateDatabase.push(newCandidate);
+  saveCandidates();
+  renderCandidates();
+  clearForm();
+  
+  alert('Candidate added!');
+});
+
+function clearForm() {
+  document.getElementById('candidateForm').reset();
+  selectedSkills = [];
+  renderSkills();
+}
+
+function deleteCandidate(id) {
+  if (confirm('Delete this candidate?')) {
+    candidateDatabase = candidateDatabase.filter(c => c.id !== id);
+    saveCandidates();
+    renderCandidates();
+  }
+}
+
+function clearAllData() {
+  if (confirm('Delete ALL candidates? This cannot be undone.')) {
+    candidateDatabase = [];
+    saveCandidates();
+    renderCandidates();
+  }
+}
+
+function renderCandidates() {
+  const container = document.getElementById('candidateList');
+  const count = document.getElementById('candidateCount');
+  
+  count.textContent = candidateDatabase.length;
+  
+  if (candidateDatabase.length === 0) {
+    container.innerHTML = '<div style="padding: 20px; text-align: center; color: #666;">No candidates</div>';
+    return;
+  }
+  
+  container.innerHTML = candidateDatabase.map(candidate => `
+    <div class="candidate-item">
+      <div class="candidate-info">
+        <strong>${candidate.name}</strong> - ${candidate.title}<br>
+        <small>${candidate.experience} years • ${candidate.education} • ${candidate.employment} • ${candidate.salary}</small><br>
+        <small>Skills: ${candidate.skills.join(', ')}</small>
+      </div>
+      <button class="btn-delete" onclick="deleteCandidate(${candidate.id})">Delete</button>
+    </div>
+  `).join('');
+}
+
+// Initialize on load
+document.addEventListener('DOMContentLoaded', function() {
+  saveCandidates(); // Save default data if none exists
+  renderCandidates();
+  renderSkills();
+});
+</script>
+
+</body>
+</html>

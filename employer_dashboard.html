@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employer Landing Page</title>
+  <link rel="stylesheet" href="global.css" />
+<style>
+
+.section-header {
+  width: 80%;
+  margin: 3.5rem auto 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+        .section-left h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #64D8CB, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+.section-left p {
+  font-size: 1.1rem;
+  color: #929292;
+}
+
+.section-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.progress-text {
+  text-align: right;
+}
+
+.progress-text strong {
+  font-size: 1.2rem;
+  color: #64D8CB;
+  display: block;
+}
+
+.progress-text span {
+  font-size: 0.9rem;
+  color: #929292;
+}
+
+.progress-icon {
+  width: 3rem;
+  height: 3rem;
+  background-color: #64D8CB;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #0a0a0a;
+}
+
+/* === Layout Containers === */
+.profile-layout {
+  padding: 0 10%; /* centers everything inside 80% */
+}
+
+.main-content {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  flex-wrap: wrap; /* stacks for mobile */
+}
+
+@media (max-width: 900px) {
+  .main-content {
+    flex-direction: column;
+  }
+
+  .profile-sidebar {
+    margin-top: 2rem;
+  }
+}
+
+/* === Main Search Box === */
+.search-hero {
+  flex: 2;
+  background-color: #111827;
+  border: 2px solid #18202f;
+  padding: 2rem;
+  border-radius: 1rem;
+  min-width: 300px;
+}
+
+/* === Search Box: Header === */
+.search-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.search-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.search-label .emoji {
+  font-size: 1.5rem;
+}
+
+.search-label h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: white;
+  margin: 0;
+}
+
+/* === Search Form === */
+.search-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.form-input, .form-select {
+  background-color: #18202f;
+  border: 1px solid #2d3748;
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.form-input:focus, .form-select:focus {
+  outline: none;
+  border-color: #64D8CB;
+}
+
+.form-select option {
+  background-color: #18202f;
+  color: white;
+}
+
+/* Skills Section Styles */
+.skills-row {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.skills-left {
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.skills-right {
+  flex: 1;
+}
+
+.selected-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.skill-tag {
+  background-color: #64D8CB;
+  color: #111827;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.skill-tag:hover {
+  background-color: #52c2b8;
+}
+
+.skill-remove {
+  background: none;
+  border: none;
+  color: #111827;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 0;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.skill-remove:hover {
+  background-color: rgba(17, 24, 39, 0.2);
+}
+
+/* Search Actions */
+.search-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.primary-action {
+  background-color: #64D8CB;
+  color: #18202f;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-family: inherit;
+}
+
+.primary-action:hover {
+  background-color: #44b2a9;
+  color: #111827;
+}
+
+.secondary-action {
+  background-color: #18202f; 
+  color: #929292;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.secondary-action:hover {
+  background-color: #1f2735;
+  color: #929292;
+}
+
+/* === Sidebar Container === */
+.profile-sidebar {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; 
+}
+
+/* === Recent Searches Box === */
+.recent-searches-box {
+  background-color: #111827;
+  border: 2px solid #18202f;
+  padding: 2rem;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-direction: row;
+}
+
+.recent-searches-box h3 {
+  font-size: 1.1rem;
+  color: white;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.button {
+  background-color: #18202f;
+  color: #929292;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.search-item {
+  background-color: #18202f;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.search-item:hover {
+  background-color: #1f2735;
+}
+
+.search-title {
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.search-details {
+  color: #929292;
+  font-size: 0.8rem;
+}
+
+/* === Messenger Box === */
+.messenger-box {
+  background-color: #111827;
+  border: 2px solid #18202f;
+  padding: 2rem;
+  border-radius: 1rem;
+  color: #929292;
+  font-size: 0.95rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.messenger-box h3 {
+  font-size: 1.1rem;
+  color: white;
+  margin: 0;
+  padding-bottom: 1.5rem;
+  flex-shrink: 0;
+}
+
+.message-preview {
+  display: flex;
+  align-items: center;
+  background-color: #18202f;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.message-preview:hover {
+  background-color: #18202f;
+}
+
+.candidate-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: #64D8CB;
+  color: #0a0a0a;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-right: 1rem;
+}
+
+.message-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.candidate-name {
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.message-snippet {
+  color: #929292;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.open-messenger-button {
+  width: 100%;
+  margin-top: 1rem;
+  background-color: #64D8CB;
+  color: #111827;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+  text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.open-messenger-button:hover {
+  background-color: #52c2b8;
+}
+
+@media (max-width: 600px) {
+  .search-form {
+    grid-template-columns: 1fr;
+  }
+  
+  .search-actions {
+    flex-direction: column;
+  }
+  
+  .skills-row {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .selected-skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+  <div class="navbar">
+    <div class="navbar-logo">
+      🏛️ Agora
+    </div>
+
+<div class="navbar-account-buttons">
+  <span class="nav-text">Welcome Back, Creative Studio</span>
+  <!-- Divider -->
+  <div class="nav-divider"></div>
+
+  <a href="employerhome.html" class="nav-account-button">Sign Out</a>
+</div>
+  </div>
+  
+  <div class="section-header">
+    <div class="section-left">
+      <h1>Everything you need to build your team — right here.</h1>
+      <p>Search, chat, and hire the perfect candidate without the hassle.</p>
+    </div>
+  </div>
+
+  <div class="profile-layout">
+    <div class="main-content">
+      <div class="search-hero">
+        <div class="search-header">
+          <div class="search-label">
+            <span class="emoji">🔍</span>
+            <h2>Find Your Perfect Candidate</h2>
+          </div>
+        </div>
+
+        <div class="search-form">
+          <div class="form-group">
+            <label class="form-label">Job Title</label>
+            <input type="text" class="form-input" placeholder="e.g., Product Designer, Software Engineer" id="jobTitle">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Minimum Years Experience (Max 25+)</label>
+            <input type="number" class="form-input" placeholder="e.g., 2, 5, 10" id="minExperience" min="0" max="25">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Employment Type</label>
+            <select class="form-select" id="employmentType">
+              <option value="">Any Type</option>
+              <option value="full-time">Full-time</option>
+              <option value="part-time">Part-time</option>
+              <option value="contract">Contract</option>
+              <option value="remote">Remote</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Highest Education</label>
+            <select class="form-select" id="education">
+              <option value="">Any Education</option>
+              <option value="gcse">GCSE</option>
+              <option value="a-level">A Level</option>
+              <option value="bachelors">Bachelors Degree</option>
+              <option value="masters">Masters Degree</option>
+            </select>
+          </div>
+          
+          <div class="form-group full-width">
+            <div class="skills-row">
+              <div class="skills-left">
+                <label class="form-label">Where You Shine</label>
+                <select class="form-select" id="skillsDropdown" onchange="addSkillFromDropdown()">
+                  <option value="">Select a skill...</option>
+                  <option value="Communication">Communication</option>
+                  <option value="Timekeeping">Timekeeping</option>
+                  <option value="Teamwork">Teamwork</option>
+                  <option value="Problem Solving">Problem Solving</option>
+                  <option value="Leadership">Leadership</option>
+                  <option value="Customer Service">Customer Service</option>
+                  <option value="Adaptability">Adaptability</option>
+                  <option value="Initiative">Initiative</option>
+                </select>
+              </div>
+              <div class="skills-right">
+                <div class="selected-skills-grid" id="selectedSkillsGrid">
+                  <!-- Selected skills will appear here -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="search-actions">
+          <button class="primary-action" onclick="performSearch()">🔍 Search Candidates</button>
+          <button class="secondary-action" onclick="saveSearch()">💾 Save Search</button>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="profile-sidebar">
+        <div class="recent-searches-box">
+          <div class="sidebar-header">
+            <h3>Recent Searches</h3>  
+            <button class="button">Clear All</button>
+          </div>
+
+          <div class="search-item" onclick="loadSearch('designer')">
+            <div class="search-title">Senior Designer</div>
+            <div class="search-details">5+ years • Full-time • UI/UX</div>
+          </div>
+
+          <div class="search-item" onclick="loadSearch('developer')">
+            <div class="search-title">React Developer</div>
+            <div class="search-details">Mid-level • Remote • JavaScript</div>
+          </div>
+
+          <div class="search-item" onclick="loadSearch('marketing')">
+            <div class="search-title">Marketing Manager</div>
+            <div class="search-details">3+ years • Full-time • Digital</div>
+          </div>
+        </div>
+
+        <div class="messenger-box">
+          <h3>💬 Messages</h3>
+
+          <div class="message-preview">
+            <div class="candidate-icon">A</div>
+            <div class="message-info">
+              <div class="candidate-name">Alexandra Johnson</div>
+              <div class="message-snippet">Thanks for reaching out! When can we...</div>
+            </div>
+          </div>
+
+          <div class="message-preview">
+            <div class="candidate-icon">M</div>
+            <div class="message-info">
+              <div class="candidate-name">Marcus Chen</div>
+              <div class="message-snippet">I'd love to discuss the role further...</div>
+            </div>
+          </div>
+
+          <div class="message-preview">
+            <div class="candidate-icon">S</div>
+            <div class="message-info">
+              <div class="candidate-name">Sarah Williams</div>
+              <div class="message-snippet">Here's my portfolio link as requested...</div>
+            </div>
+          </div>
+          <a href="mesengerempty.html" class="open-messenger-button">💬 Open Messenger</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+let selectedSkills = [];
+
+function addSkillFromDropdown() {
+    const dropdown = document.getElementById('skillsDropdown');
+    const skill = dropdown.value;
+    
+    if (skill && !selectedSkills.includes(skill)) {
+        selectedSkills.push(skill);
+        renderSkills();
+        
+        // Reset dropdown to placeholder
+        dropdown.value = '';
+        
+        // Disable the selected option
+        updateDropdownOptions();
+    }
+}
+
+function removeSkill(skill) {
+    selectedSkills = selectedSkills.filter(s => s !== skill);
+    renderSkills();
+    updateDropdownOptions();
+}
+
+function renderSkills() {
+    const container = document.getElementById('selectedSkillsGrid');
+    container.innerHTML = selectedSkills.map(skill => 
+        `<div class="skill-tag">
+            <span>${skill}</span>
+            <button class="skill-remove" onclick="removeSkill('${skill}')" title="Remove skill">×</button>
+        </div>`
+    ).join('');
+}
+
+function updateDropdownOptions() {
+    const dropdown = document.getElementById('skillsDropdown');
+    const options = dropdown.querySelectorAll('option');
+    
+    options.forEach(option => {
+        if (option.value === '') return; // Skip placeholder
+        
+        if (selectedSkills.includes(option.value)) {
+            option.disabled = true;
+            option.style.color = '#666';
+        } else {
+            option.disabled = false;
+            option.style.color = 'white';
+        }
+    });
+}
+
+function performSearch() {
+    const searchData = {
+        jobTitle: document.getElementById('jobTitle').value,
+        minExperience: document.getElementById('minExperience').value,
+        employmentType: document.getElementById('employmentType').value,
+        education: document.getElementById('education').value,
+        skills: selectedSkills
+    };
+    
+    // Build URL parameters
+    const params = new URLSearchParams();
+    
+    if (searchData.jobTitle) params.append('job', searchData.jobTitle);
+    if (searchData.minExperience) params.append('experience', searchData.minExperience);
+    if (searchData.employmentType) params.append('type', searchData.employmentType);
+    if (searchData.education) params.append('education', searchData.education);
+    if (searchData.skills.length > 0) params.append('skills', searchData.skills.join(','));
+    
+    // Redirect to results page
+    window.location.href = `candidate_results.html?${params.toString()}`;
+}
+
+function saveSearch() {
+    alert('Search saved to your recent searches!');
+}
+
+function loadSearch(type) {
+    // Clear existing skills first
+    selectedSkills = [];
+    
+    // Example of loading a previous search
+    if (type === 'designer') {
+        document.getElementById('jobTitle').value = 'Senior Designer';
+        document.getElementById('minExperience').value = '5';
+        document.getElementById('employmentType').value = 'full-time';
+        selectedSkills = ['Communication', 'Leadership', 'Problem Solving'];
+    } else if (type === 'developer') {
+        document.getElementById('jobTitle').value = 'React Developer';
+        document.getElementById('minExperience').value = '3';
+        document.getElementById('employmentType').value = 'remote';
+        selectedSkills = ['Problem Solving', 'Teamwork'];
+    } else if (type === 'marketing') {
+        document.getElementById('jobTitle').value = 'Marketing Manager';
+        document.getElementById('minExperience').value = '3';
+        document.getElementById('employmentType').value = 'full-time';
+        selectedSkills = ['Communication', 'Leadership', 'Initiative'];
+    }
+    
+    renderSkills();
+    updateDropdownOptions();
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    updateDropdownOptions();
+});
+</script>
+
+</body>
+</html>

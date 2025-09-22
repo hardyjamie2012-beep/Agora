@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Sent - Thank You</title>
+    <link rel="stylesheet" href="global.css">
+    <style> 
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    padding: 40px;
+}
+
+.check-icon {
+    width: 120px;
+    height: 120px;
+    background-color: #64D8CB;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 40px;
+    animation: checkAnimation 0.6s ease-in-out;
+}
+
+.check-icon svg {
+    width: 60px;
+    height: 60px;
+    stroke: white;
+    stroke-width: 3;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@keyframes checkAnimation {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #64D8CB;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+.main-message {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.secondary-message {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    color: #e5e7eb;
+    line-height: 1.5;
+}
+
+.info-text {
+    font-size: 0.95rem;
+    color: #929292;
+    margin-bottom: 50px;
+    line-height: 1.6;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.return-button {
+    display: inline-block;
+    background-color: #18202f;
+    color: white;
+    padding: 16px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border: 2px solid #64D8CB;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.return-button:hover {
+    background-color: #64D8CB;
+    color: #111827;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(100, 216, 203, 0.3);
+}
+
+.floating-emoji {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.7;
+    animation: float 3s ease-in-out infinite;
+}
+
+.emoji-1 {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.emoji-2 {
+    top: 30%;
+    right: 15%;
+    animation-delay: 1s;
+}
+
+.emoji-3 {
+    bottom: 20%;
+    left: 20%;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .main-message {
+        font-size: 1.1rem;
+    }
+    
+    .secondary-message {
+        font-size: 1rem;
+    }
+    
+    .check-icon {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 30px;
+    }
+    
+    .check-icon svg {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .floating-emoji {
+        display: none;
+    }
+}
+
+
+    </style>
+</head>
+<body>
+    <div class="floating-emoji emoji-1">✨</div>
+    <div class="floating-emoji emoji-2">🎉</div>
+    <div class="floating-emoji emoji-3">🚀</div>
+    
+    <div class="container">
+        <div class="check-icon">
+            <svg viewBox="0 0 24 24">
+                <polyline points="20,6 9,17 4,12"></polyline>
+            </svg>
+        </div>
+        
+        <h1>Application Sent</h1>
+        <p class="subtitle">Maybe a tick or some sort of emoji</p>
+        
+        <div class="main-message">
+            Thank you, [name] now sit back and let<br>
+            your job find you
+        </div>
+        
+        <div class="secondary-message">
+            Something along the lines of that
+        </div>
+        
+        <div class="info-text">
+            An email confirmation will be sent to you, you will also be informed when someone contacts you about a job offer
+        </div>
+        
+        <a href="#" class="return-button" onclick="window.location.href='candidate-landing.html'">Return home</a>
+    </div>
+
+    <script src="app_sent.js"></script>
+</body>
+</html>

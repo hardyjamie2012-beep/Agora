@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application</title>
+  <link rel="stylesheet" href="global.css" />
+<style>
+
+        /* Application Form Container */
+        .application-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .centered-field {
+  grid-column: 1 / -1; /* Makes it span the entire row */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Horizontally centers the content */
+}
+
+.pay-row {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  max-width: 600px; /* Optional: set a max width for consistency */
+  justify-content: center;
+}
+
+
+        /* Form Sections */
+        .form-section {
+            background-color: #18202f;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .section-title {
+            color: #64D8CB;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            color: #ffffff;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Form Inputs */
+        .form-input, .form-select, .form-textarea {
+            background-color: transparent;
+            border: 2px solid #4b5563;
+            color: #ffffff;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-family: inherit;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #64D8CB;
+            box-shadow: 0 0 0 3px rgba(100, 216, 203, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Large text areas */
+        .form-group.large .form-textarea {
+            min-height: 200px;
+        }
+
+        /* Job Search Autocomplete */
+.job-search-container {
+  position: relative;
+  width: 100%; /* ✅ This is the fix */
+  display: flex;
+  flex-direction: column;
+}
+
+
+        .job-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: #1f2937;
+            border: 2px solid #4b5563;
+            border-top: none;
+            border-radius: 0 0 0.5rem 0.5rem;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+        }
+
+        .job-dropdown.show {
+            display: block;
+        }
+
+        .job-dropdown-item {
+            padding: 0.75rem;
+            cursor: pointer;
+            color: #ffffff;
+            transition: background-color 0.2s;
+            border-bottom: 1px solid #374151;
+        }
+
+        .job-dropdown-item:hover {
+            background-color: #374151;
+        }
+
+        .job-dropdown-item.highlight {
+            background-color: #64D8CB;
+            color: #111827;
+        }
+
+        .job-dropdown-item.create-job {
+            background-color: #374151;
+            color: #64D8CB;
+            font-weight: 500;
+        }
+
+        .job-dropdown-item.create-job:hover {
+            background-color: #4b5563;
+        }
+
+        /* Checkbox and Radio Styles */
+        .checkbox-group, .radio-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-item, .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-checkbox, .form-radio {
+            width: 20px;
+            height: 20px;
+            accent-color: #64D8CB;
+        }
+
+        /* Skills Ranking */
+        .skills-container {
+            background-color: #1f2937;
+            border: 2px solid #4b5563;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            min-height: 200px;
+        }
+
+        .skills-instruction {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+.skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 300px;
+}
+
+.skill-tag {
+    background-color: #374151;
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    cursor: move;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+ .skill-tag:hover {
+    border-color: #64D8CB;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.skill-tag.dragging {
+    opacity: 0.5;
+    transform: rotate(5deg);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+.skill-rank {
+    background-color: #64D8CB;
+    color: #111827;
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+    min-width: 20px;
+    text-align: center;
+}
+
+.skills-list.drag-active .skill-tag:not(.dragging) {
+    transition: transform 0.2s ease;
+}
+
+.drag-placeholder {
+    background-color: rgba(100, 216, 203, 0.1);
+    border: 2px dashed #64D8CB;
+    color: #64D8CB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-style: italic;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.drag-placeholder.active {
+    opacity: 1;
+}
+
+        /* CV Upload */
+        .cv-upload {
+            border: 2px dashed #4b5563;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            text-align: center;
+            background-color: #1f2937;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cv-upload:hover {
+            border-color: #64D8CB;
+            background-color: rgba(100, 216, 203, 0.1);
+        }
+
+        .cv-upload-icon {
+            font-size: 2rem;
+            color: #64D8CB;
+            margin-bottom: 1rem;
+        }
+
+        .cv-upload-text {
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* Equal Opportunities Grid */
+        .equal-opportunities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Submit Button */
+        .submit-section {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .submit-button {
+            background-color: #64D8CB;
+            color: #111827;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 0.75rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .submit-button:hover {
+            background-color: #5bc5b8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(100, 216, 203, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                width: 90%;
+                padding: 0.5rem 1rem;
+            }
+
+            .application-container {
+                padding: 0 1rem;
+            }
+
+            .form-section {
+                padding: 1.5rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .equal-opportunities-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+     <nav class="navbar">
+  <div class="navbar-logo">
+    🏛️ Agora
+  </div>
+
+  <div class="navbar-account-buttons">
+    <a href="candidate-landing.html" class="nav-account-button">Home</a>
+    <div class="nav-divider"></div>
+    <a href="index.html" class="nav-account-button">Logout</a>
+  </div>
+</nav>
+
+    <!-- Application Form -->
+    <div class="application-container">
+        <form id="jobApplicationForm">
+            <!-- Personal Information Section -->
+            <div class="form-section">
+                <h2 class="section-title">Personal Information (Let's get started)</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="fullName" class="form-input" required>
+                    </div>
+<div class="form-group">
+    <label class="form-label">Job Title</label>
+    <div class="job-search-container">
+        <input type="text" name="jobTitle" id="jobTitleInput" class="form-input" placeholder="Start typing to search for jobs..." autocomplete="off" required>
+        <div class="job-dropdown" id="jobDropdown"></div>
+    </div>
+</div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number (optional)</label>
+                        <input type="tel" name="phone" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Address (Can be yours or desired work location)</label>
+                        <input type="text" name="address" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Post Code</label>
+                        <input type="text" name="postCode" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Distance to travel (Exact location to 100+ miles)</label>
+                        <input type="text" name="travelDistance" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Notice Period</label>
+                        <input type="text" name="noticePeriod" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Employment Type (Full Time, Part Time, Temp)</label>
+                        <select name="employmentType" class="form-select">
+                            <option value="">Select employment type</option>
+                            <option value="full-time">Full Time</option>
+                            <option value="part-time">Part Time</option>
+                            <option value="temp">Temporary</option>
+                        </select>
+                    </div>
+<div class="form-group centered-field">
+  <label class="form-label">Desired Pay</label>
+  <div class="pay-row">
+    <input type="number" name="desiredPayAmount" class="form-input" placeholder="Amount">
+    <div class="checkbox-group">
+      <div class="checkbox-item">
+        <input type="radio" name="payType" value="hourly" class="form-radio">
+        <label>Hour</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="radio" name="payType" value="salary" class="form-radio">
+        <label>Salary</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+                </div>
+            </div>
+
+            <!-- Journey Section -->
+            <div class="form-section">
+                <h2 class="section-title">Journey</h2>
+                <div class="form-grid">
+                    <div class="form-group large">
+                        <label class="form-label">Education</label>
+                        <textarea name="education" class="form-textarea" placeholder="Tell us about your educational background..."></textarea>
+                    </div>
+                    <div class="form-group large">
+                        <label class="form-label">Work History</label>
+                        <textarea name="workHistory" class="form-textarea" placeholder="Describe your work experience..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Highest Form of Education (Dropdown)</label>
+                        <select name="highestEducation" class="form-select">
+                            <option value="">Select highest education</option>
+                            <option value="high-school">High School</option>
+                            <option value="college">College</option>
+                            <option value="bachelors">Bachelor's Degree</option>
+                            <option value="masters">Master's Degree</option>
+                            <option value="phd">PhD</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Extra Skills (Languages, Courses, etc)</label>
+                        <textarea name="extraSkills" class="form-textarea" placeholder="List additional skills, languages, certifications..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">References</label>
+                        <textarea name="references" class="form-textarea" placeholder="Provide references with contact information..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Years Experience</label>
+                        <input type="number" name="yearsExperience" class="form-input" placeholder="Number of years">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Ranking Section -->
+            <div class="form-section">
+    <h2 class="section-title">Where you shine?</h2>
+    <div class="form-group">
+        <label class="form-label">Rank the following in order of what you're best at (1 = Strongest)</label>
+        <div class="skills-container">
+            <div class="skills-instruction">
+                Drag and drop the skills below to rank them from strongest (top) to weakest (bottom)
+            </div>
+            <div class="skills-list" id="skillsList">
+                <div class="skill-tag" draggable="true">
+                    <span>Communication</span>
+                    <span class="skill-rank">1</span>
+                </div>
+                <div class="skill-tag" draggable="true">
+                    <span>Timekeeping</span>
+                    <span class="skill-rank">2</span>
+                </div>
+                <div class="skill-tag" draggable="true">
+                    <span>Teamwork</span>
+                    <span class="skill-rank">3</span>
+                </div>
+                <div class="skill-tag" draggable="true">
+                    <span>Problem Solving</span>
+                    <span class="skill-rank">4</span>
+                </div>
+                <div class="skill-tag" draggable="true">
+                    <span>Leadership</span>
+                    <span class="skill-rank">5</span>
+                </div>
+                <div class="skill-tag" draggable="true">
+                    <span>Customer Service</span>
+                    <span class="skill-rank">6</span>
+                </div>
+                <div class="skill-tag" draggable="true">
+                    <span>Adaptability</span>
+                    <span class="skill-rank">7</span>
+                </div>
+                <div class="skill-tag" draggable="true">
+                    <span>Initiative</span>
+                    <span class="skill-rank">8</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <!-- CV Upload Section -->
+            <div class="form-section">
+                <h2 class="section-title">CV</h2>
+                <div class="form-group">
+                    <div class="cv-upload" onclick="document.getElementById('cvFile').click()">
+                        <div class="cv-upload-icon">📄</div>
+                        <div class="cv-upload-text">
+                            <strong>Click to upload your CV</strong><br>
+                            or drag and drop your file here<br>
+                            <small>Supported formats: PDF, DOC, DOCX</small>
+                        </div>
+                        <input type="file" id="cvFile" name="cvFile" accept=".pdf,.doc,.docx" style="display: none;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Equal Opportunities Section -->
+            <div class="form-section">
+                <h2 class="section-title">Equal Opportunities</h2>
+                <div class="equal-opportunities-grid">
+                    <div class="form-group">
+                        <label class="form-label">Gender</label>
+                        <input type="text" name="gender" class="form-input" placeholder="Optional">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ethnicity</label>
+                        <input type="text" name="ethnicity" class="form-input" placeholder="Optional">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Religion</label>
+                        <input type="text" name="religion" class="form-input" placeholder="Optional">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Sexual orientation</label>
+                        <input type="text" name="sexualOrientation" class="form-input" placeholder="Optional">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Disability Status</label>
+                        <input type="text" name="disabilityStatus" class="form-input" placeholder="Optional">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Do you require any reasonable adjustments</label>
+                        <textarea name="reasonableAdjustments" class="form-textarea" placeholder="Optional - describe any adjustments needed..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right to Work Section -->
+            <div class="form-section">
+                <h2 class="section-title">Right to work</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Do you have the legal right to work in the UK</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" name="rightToWork" value="yes" class="form-radio">
+                                <label>Yes</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="rightToWork" value="no" class="form-radio">
+                                <label>No</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Do you require Visa Sponsorship</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" name="visaSponsorship" value="yes" class="form-radio">
+                                <label>Yes</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" name="visaSponsorship" value="no" class="form-radio">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Criminal Record Section -->
+            <div class="form-section">
+                <h2 class="section-title">Criminal Record Disclosure</h2>
+                <div class="form-group">
+                    <label class="form-label">Do you have any unspent criminal convictions</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="criminalRecord" value="yes" class="form-radio">
+                            <label>Yes</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="criminalRecord" value="no" class="form-radio">
+                            <label>No</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Protection Section -->
+            <div class="form-section">
+                <h2 class="section-title">Data Protection</h2>
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="dataProtection" class="form-checkbox" required>
+                            <label>I consent to the processing of my personal data for recruitment purposes</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Declaration Section -->
+            <div class="form-section">
+                <h2 class="section-title">Declaration (Ready to go)</h2>
+                <div class="form-group">
+                    <label class="form-label">Formal text needed here</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="declaration" class="form-checkbox" required>
+                            <label>I declare that the information provided is true and complete to the best of my knowledge</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Submit Section -->
+             <div class="submit-section">
+                <button type="button" class="submit-button" onclick="window.location.href='app_sent.html'">I'm ready - Submit</button>
+            </div> 
+        </form>
+    </div>
+
+    <script>
+        // Job titles database (in real app, this would come from your API)
+        const jobTitles = [
+            'History Teacher KS4',
+            'History Teacher KS3',
+            'History Teacher Primary',
+            'Mathematics Teacher KS4',
+            'Mathematics Teacher KS3',
+            'English Teacher KS4',
+            'English Teacher KS3',
+            'Science Teacher KS4',
+            'Science Teacher KS3',
+            'PE Teacher',
+            'Art Teacher',
+            'Music Teacher',
+            'Drama Teacher',
+            'Geography Teacher',
+            'French Teacher',
+            'Spanish Teacher',
+            'German Teacher',
+            'IT Teacher',
+            'Business Studies Teacher',
+            'Economics Teacher',
+            'Psychology Teacher',
+            'Sociology Teacher',
+            'Philosophy Teacher',
+            'Religious Studies Teacher',
+            'Design Technology Teacher',
+            'Food Technology Teacher',
+            'Textiles Teacher',
+            'Media Studies Teacher',
+            'Film Studies Teacher',
+            'Photography Teacher',
+            'Graphic Design Teacher',
+            'Product Design Teacher',
+            'Engineering Teacher',
+            'Computer Science Teacher',
+            'ICT Teacher',
+            'Biology Teacher',
+            'Chemistry Teacher',
+            'Physics Teacher',
+            'Special Educational Needs Teacher',
+            'Learning Support Assistant',
+            'Teaching Assistant',
+            'Cover Supervisor',
+            'Exam Invigilator',
+            'Library Assistant',
+            'School Secretary',
+            'School Administrator',
+            'Headteacher',
+            'Deputy Headteacher',
+            'Assistant Headteacher',
+            'Head of Department',
+            'Head of Year',
+            'Form Tutor',
+            'SENCO',
+            'Pastoral Manager',
+            'Behaviour Support Worker',
+            'Youth Worker',
+            'Counsellor',
+            'Educational Psychologist',
+            'School Nurse',
+            'Caretaker',
+            'Cleaner',
+            'Kitchen Staff',
+            'Midday Supervisor',
+            'Bus Driver',
+            'Technician',
+            'Laboratory Technician',
+            'IT Technician',
+            'Sports Coach',
+            'After School Club Leader',
+            'Breakfast Club Supervisor',
+            'Supply Teacher',
+            'Substitute Teacher',
+            'Trainee Teacher',
+            'Student Teacher',
+            'NQT',
+            'Newly Qualified Teacher',
+            'Primary School Teacher',
+            'Secondary School Teacher',
+            'Sixth Form Teacher',
+            'College Lecturer',
+            'University Lecturer',
+            'Professor',
+            'Research Assistant',
+            'Teaching Fellow',
+            'Postdoctoral Researcher',
+            'PhD Student',
+            'Graduate Teaching Assistant',
+            'Tutor',
+            'Private Tutor',
+            'Online Tutor',
+            'Home School Teacher',
+            'Distance Learning Coordinator',
+            'Curriculum Developer',
+            'Educational Consultant',
+            'Training Coordinator',
+            'Professional Development Coordinator',
+            'Education Officer',
+            'Policy Advisor',
+            'Examiner',
+            'Moderator',
+            'Education Inspector',
+            'School Governor',
+            'Parent Governor',
+            'Student Representative',
+            'Careers Advisor',
+            'Guidance Counsellor',
+            'Academic Advisor',
+            'Admissions Officer',
+            'Registrar',
+            'Student Services Coordinator',
+            'International Student Advisor',
+            'Study Abroad Coordinator',
+            'Alumni Relations Officer',
+            'Development Officer',
+            'Fundraising Coordinator',
+            'Marketing Coordinator',
+            'Communications Officer',
+            'Public Relations Officer',
+            'Social Media Manager',
+            'Web Developer',
+            'Database Administrator',
+            'Systems Administrator',
+            'Network Administrator',
+            'Help Desk Technician',
+            'Audio Visual Technician',
+            'Facilities Manager',
+            'Security Officer',
+            'Parking Attendant',
+            'Grounds Keeper',
+            'Maintenance Worker',
+            'Electrician',
+            'Plumber',
+            'Carpenter',
+            'Painter',
+            'HVAC Technician',
+            'Food Service Manager',
+            'Chef',
+            'Cook',
+            'Cashier',
+            'Dishwasher',
+            'Vending Machine Operator',
+            'Bookstore Manager',
+            'Bookstore Clerk',
+            'Library Manager',
+            'Librarian',
+            'Archivist',
+            'Research Librarian',
+            'Circulation Manager',
+            'Interlibrary Loan Coordinator',
+            'Cataloguer',
+            'Acquisitions Librarian',
+            'Reference Librarian',
+            'Children\'s Librarian',
+            'Young Adult Librarian',
+            'Digital Resources Manager',
+            'Metadata Librarian',
+            'Systems Librarian',
+            'Instruction Librarian',
+            'Outreach Librarian',
+            'Special Collections Librarian',
+            'Government Documents Librarian',
+            'Law Librarian',
+            'Medical Librarian',
+            'Music Librarian',
+            'Art Librarian',
+            'Science Librarian',
+            'Engineering Librarian',
+            'Business Librarian',
+            'Education Librarian',
+            'Social Sciences Librarian',
+            'Humanities Librarian',
+            'Language Librarian',
+            'Literature Librarian',
+            'History Librarian',
+            'Geography Librarian',
+            'Philosophy Librarian',
+            'Religious Studies Librarian',
+            'Anthropology Librarian',
+            'Sociology Librarian',
+            'Psychology Librarian',
+            'Political Science Librarian',
+            'Economics Librarian',
+            'Finance Librarian',
+            'Accounting Librarian',
+            'Marketing Librarian',
+            'Management Librarian',
+            'Human Resources Librarian',
+            'Information Technology Librarian',
+            'Computer Science Librarian',
+            'Mathematics Librarian',
+            'Statistics Librarian',
+            'Physics Librarian',
+            'Chemistry Librarian',
+            'Biology Librarian',
+            'Environmental Science Librarian',
+            'Agriculture Librarian',
+            'Veterinary Librarian',
+            'Pharmacy Librarian',
+            'Nursing Librarian',
+            'Allied Health Librarian',
+            'Dental Librarian',
+            'Optometry Librarian',
+            'Physical Therapy Librarian',
+            'Occupational Therapy Librarian',
+            'Speech Therapy Librarian',
+            'Audiology Librarian',
+            'Radiology Librarian',
+            'Laboratory Technician Librarian',
+            'Surgical Technician Librarian',
+            'Emergency Medical Technician Librarian',
+            'Paramedic Librarian',
+            'Respiratory Therapy Librarian',
+            'Dietitian Librarian',
+            'Social Work Librarian',
+            'Counselling Librarian',
+            'Recreation Therapy Librarian',
+            'Art Therapy Librarian',
+            'Music Therapy Librarian',
+            'Dance Therapy Librarian',
+            'Drama Therapy Librarian',
+            'Occupational Therapy Assistant Librarian',
+            'Physical Therapy Assistant Librarian',
+            'Pharmacy Technician Librarian',
+            'Medical Assistant Librarian',
+            'Dental Assistant Librarian',
+            'Veterinary Assistant Librarian',
+            'Laboratory Assistant Librarian',
+            'Radiology Technician Librarian',
+            'Surgical Technician Librarian',
+            'Emergency Medical Technician Librarian',
+            'Paramedic Librarian',
+            'Respiratory Therapy Technician Librarian',
+            'Dietetic Technician Librarian',
+            'Social Work Assistant Librarian',
+            'Recreation Therapy Assistant Librarian',
+            'Art Therapy Assistant Librarian',
+            'Software Developer',
+            'Web Developer',
+            'Mobile App Developer',
+            'Data Analyst',
+            'Business Analyst',
+            'Project Manager',
+            'Product Manager',
+            'Marketing Manager',
+            'Sales Manager',
+            'Customer Service Representative',
+            'Administrative Assistant',
+            'Executive Assistant',
+            'Human Resources Manager',
+            'Accountant',
+            'Financial Analyst',
+            'Graphic Designer',
+            'UX/UI Designer',
+            'Content Writer',
+            'Social Media Manager',
+            'Digital Marketing Specialist',
+            'SEO Specialist',
+            'Operations Manager',
+            'Supply Chain Manager',
+            'Quality Assurance Tester',
+            'DevOps Engineer',
+            'System Administrator',
+            'Network Engineer',
+            'Cybersecurity Analyst',
+            'Database Administrator',
+            'Technical Writer',
+            'Consultant',
+            'Freelancer',
+            'Contractor',
+            'Intern',
+            'Apprentice',
+            'Volunteer'
+        ];
+
+        // Job search functionality
+        const jobTitleInput = document.getElementById('jobTitleInput');
+        const jobDropdown = document.getElementById('jobDropdown');
+        let selectedJobIndex = -1;
+        let filteredJobs = [];
+
+        jobTitleInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            
+            if (query.length === 0) {
+                hideDropdown();
+                return;
+            }
+
+            // Filter jobs based on input
+            filteredJobs = jobTitles.filter(job => 
+                job.toLowerCase().includes(query)
+            );
+
+            // Show dropdown with filtered results
+            showDropdown(query, filteredJobs);
+        });
+
+        jobTitleInput.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                selectedJobIndex = Math.min(selectedJobIndex + 1, filteredJobs.length);
+                updateHighlight();
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                selectedJobIndex = Math.max(selectedJobIndex - 1, -1);
+                updateHighlight();
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                if (selectedJobIndex >= 0 && selectedJobIndex < filteredJobs.length) {
+                    selectJob(filteredJobs[selectedJobIndex]);
+                } else if (selectedJobIndex === filteredJobs.length) {
+                    createNewJob();
+                }
+            } else if (e.key === 'Escape') {
+                hideDropdown();
+            }
+        });
+
+        jobTitleInput.addEventListener('blur', function() {
+            // Delay hiding dropdown to allow clicks
+            setTimeout(() => {
+                hideDropdown();
+            }, 150);
+        });
+
+        function showDropdown(query, jobs) {
+            jobDropdown.innerHTML = '';
+            
+            // Add existing job matches
+            jobs.forEach((job, index) => {
+                const item = document.createElement('div');
+                item.className = 'job-dropdown-item';
+                item.textContent = job;
+                item.addEventListener('click', () => selectJob(job));
+                jobDropdown.appendChild(item);
+            });
+
+            // Add "Create job" option if query doesn't match exactly
+            const exactMatch = jobs.find(job => job.toLowerCase() === query.toLowerCase());
+            if (!exactMatch && query.trim().length > 0) {
+                const createItem = document.createElement('div');
+                createItem.className = 'job-dropdown-item create-job';
+                createItem.innerHTML = `<strong>Create job:</strong> "${query}"`;
+                createItem.addEventListener('click', createNewJob);
+                jobDropdown.appendChild(createItem);
+            }
+
+            selectedJobIndex = -1;
+            jobDropdown.classList.add('show');
+        }
+
+        function hideDropdown() {
+            jobDropdown.classList.remove('show');
+            selectedJobIndex = -1;
+        }
+
+        function selectJob(jobTitle) {
+            jobTitleInput.value = jobTitle;
+            hideDropdown();
+        }
+
+        function createNewJob() {
+            const newJobTitle = jobTitleInput.value.trim();
+            if (newJobTitle) {
+                // Add to job titles array (in real app, this would make an API call)
+                jobTitles.push(newJobTitle);
+                jobTitleInput.value = newJobTitle;
+                hideDropdown();
+                
+                // Optional: Show confirmation
+                console.log('Created new job:', newJobTitle);
+            }
+        }
+
+        function updateHighlight() {
+            const items = jobDropdown.querySelectorAll('.job-dropdown-item');
+            items.forEach((item, index) => {
+                item.classList.toggle('highlight', index === selectedJobIndex);
+            });
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!jobTitleInput.contains(e.target) && !jobDropdown.contains(e.target)) {
+                hideDropdown();
+            }
+        });
+
+        // Drag and drop functionality for skills
+        class SkillsRanking {
+    constructor() {
+        this.skillsList = document.getElementById('skillsList');
+        this.draggedElement = null;
+        this.placeholder = null;
+        this.init();
+    }
+
+    init() {
+        this.addEventListeners();
+        this.updateRankings();
+    }
+
+    addEventListeners() {
+        const skillTags = this.skillsList.querySelectorAll('.skill-tag');
+        
+        skillTags.forEach(tag => {
+            tag.addEventListener('dragstart', (e) => this.handleDragStart(e));
+            tag.addEventListener('dragend', (e) => this.handleDragEnd(e));
+        });
+
+        this.skillsList.addEventListener('dragover', (e) => this.handleDragOver(e));
+        this.skillsList.addEventListener('drop', (e) => this.handleDrop(e));
+        this.skillsList.addEventListener('dragenter', (e) => this.handleDragEnter(e));
+        this.skillsList.addEventListener('dragleave', (e) => this.handleDragLeave(e));
+    }
+
+    handleDragStart(e) {
+        this.draggedElement = e.target;
+        this.draggedElement.classList.add('dragging');
+        this.skillsList.classList.add('drag-active');
+        
+        // Create placeholder
+        this.placeholder = document.createElement('div');
+        this.placeholder.className = 'skill-tag drag-placeholder';
+        this.placeholder.innerHTML = '<span>Drop here</span>';
+        
+        // Set drag data
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/html', this.draggedElement.outerHTML);
+    }
+
+    handleDragEnd(e) {
+        this.draggedElement.classList.remove('dragging');
+        this.skillsList.classList.remove('drag-active');
+        
+        // Remove placeholder
+        if (this.placeholder && this.placeholder.parentNode) {
+            this.placeholder.parentNode.removeChild(this.placeholder);
+        }
+        
+        this.updateRankings();
+    }
+
+    handleDragOver(e) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        
+        const afterElement = this.getDragAfterElement(e.clientY);
+        this.showDropIndicator(afterElement);
+    }
+
+    handleDragEnter(e) {
+        e.preventDefault();
+    }
+
+    handleDragLeave(e) {
+        // Only hide indicator if leaving the container completely
+        if (!this.skillsList.contains(e.relatedTarget)) {
+            this.hideDropIndicator();
+        }
+    }
+
+    handleDrop(e) {
+        e.preventDefault();
+        
+        if (!this.draggedElement) return;
+        
+        const afterElement = this.getDragAfterElement(e.clientY);
+        
+        if (afterElement == null) {
+            this.skillsList.appendChild(this.draggedElement);
+        } else {
+            this.skillsList.insertBefore(this.draggedElement, afterElement);
+        }
+        
+        this.hideDropIndicator();
+        this.updateRankings();
+    }
+
+    getDragAfterElement(y) {
+        const draggableElements = [...this.skillsList.querySelectorAll('.skill-tag:not(.dragging)')];
+        
+        return draggableElements.reduce((closest, child) => {
+            const box = child.getBoundingClientRect();
+            const offset = y - box.top - box.height / 2;
+            
+            if (offset < 0 && offset > closest.offset) {
+                return { offset: offset, element: child };
+            } else {
+                return closest;
+            }
+        }, { offset: Number.NEGATIVE_INFINITY }).element;
+    }
+
+    showDropIndicator(afterElement) {
+        this.hideDropIndicator();
+        
+        if (this.placeholder) {
+            this.placeholder.classList.add('active');
+            
+            if (afterElement == null) {
+                this.skillsList.appendChild(this.placeholder);
+            } else {
+                this.skillsList.insertBefore(this.placeholder, afterElement);
+            }
+        }
+    }
+
+    hideDropIndicator() {
+        if (this.placeholder && this.placeholder.parentNode) {
+            this.placeholder.classList.remove('active');
+            this.placeholder.parentNode.removeChild(this.placeholder);
+        }
+    }
+
+    updateRankings() {
+        const skillTags = this.skillsList.querySelectorAll('.skill-tag:not(.drag-placeholder)');
+        skillTags.forEach((tag, index) => {
+            const rankElement = tag.querySelector('.skill-rank');
+            if (rankElement) {
+                rankElement.textContent = index + 1;
+            }
+        });
+    }
+
+    getRankingData() {
+        const skillTags = this.skillsList.querySelectorAll('.skill-tag:not(.drag-placeholder)');
+        return Array.from(skillTags).map((tag, index) => ({
+            skill: tag.querySelector('span').textContent,
+            rank: index + 1
+        }));
+    }
+}
+
+// Initialize the skills ranking
+document.addEventListener('DOMContentLoaded', () => {
+    const skillsRanking = new SkillsRanking();
+    
+    // Optional: Get ranking data when needed
+    window.getSkillsRanking = () => skillsRanking.getRankingData();
+});
+
+        // CV file upload handling
+        document.getElementById('cvFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const uploadArea = document.querySelector('.cv-upload');
+                uploadArea.innerHTML = `
+                    <div class="cv-upload-icon">✓</div>
+                    <div class="cv-upload-text">
+                        <strong>File uploaded: ${file.name}</strong><br>
+                        <small>Click to change file</small>
+                    </div>
+                `;
+                uploadArea.style.borderColor = '#64D8CB';
+                uploadArea.style.backgroundColor = 'rgba(100, 216, 203, 0.1)';
+            }
+        });
+
+        // Form submission
+        document.getElementById('jobApplicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get skills ranking
+            const skillsRanking = Array.from(document.querySelectorAll('.skill-tag')).map(tag => tag.textContent);
+            
+            // Collect all form data
+            const formData = new FormData(this);
+            const applicationData = {
+                skills_ranking: skillsRanking,
+                form_data: Object.fromEntries(formData)
+            };
+            
+            // Here you would typically send the form data to your server
+            console.log('Application Data:', applicationData);
+            
+            // Show success message (replace with your own success handling)
+            alert('Application submitted successfully!');
+            
+            // You can replace the alert with your own success handling, such as:
+            // - Redirect to a success page
+            // - Show a success modal
+            // - Send data to your backend API
+            
+            // Example API call (uncomment and modify as needed):
+            /*
+            fetch('/api/submit-application', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(applicationData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Handle success
+                    window.location.href = '/application-success';
+                } else {
+                    // Handle error
+                    alert('Error submitting application. Please try again.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error submitting application. Please try again.');
+            });
+            */
+        });
+    </script>
+</body>
+</html>
+            '

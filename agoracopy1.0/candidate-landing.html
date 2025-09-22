@@ -1,0 +1,823 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Candidate Dashboard</title>
+  <link rel="stylesheet" href="global.css" />
+<style>
+.section-header {
+  width: 80%;
+  margin: 3.5rem auto 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+        .section-left h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #64D8CB, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+.section-left p {
+  font-size: 1.1rem;
+  color: #929292;
+}
+
+.section-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.progress-text {
+  text-align: right;
+}
+
+.progress-text strong {
+  font-size: 1.2rem;
+  color: #64D8CB;
+  display: block;
+}
+
+.progress-text span {
+  font-size: 0.9rem;
+  color: #929292;
+}
+
+.progress-icon {
+  width: 3rem;
+  height: 3rem;
+  background-color: #64D8CB;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #0a0a0a;
+}
+
+/* === Layout Containers === */
+.profile-layout {
+  padding: 0 10%; /* centers everything inside 80% */
+}
+
+.main-content {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  flex-wrap: wrap; /* stacks for mobile */
+}
+
+@media (max-width: 900px) {
+  .main-content {
+    flex-direction: column;
+  }
+
+  .profile-sidebar {
+    margin-top: 2rem;
+  }
+}
+
+/* === Main Hero Box === */
+.profile-hero {
+  flex: 2;
+  background-color: #111827;
+  border: 2px solid #18202f;
+  padding: 2rem;
+  border-radius: 1rem;
+  min-width: 300px;
+}
+
+
+/* Primary button */
+.primary-action {
+  background-color: #64D8CB;
+  color: #111827;
+  font-size: 0.95rem;
+  font-weight: 500;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-family: inherit;
+}
+
+.primary-action:hover {
+  background-color: #44b2a9;
+  color: #111827;
+}
+
+/* Secondary button (different color) */
+.secondary-action {
+  background-color: #18202f; 
+  color: #929292;
+  font-size: 0.95rem;
+  font-weight: 500;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.secondary-action:hover {
+  background-color: #1f2735;
+  color: #929292
+}
+
+
+
+/* === Hero Box: Header === */
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.profile-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.profile-label .emoji {
+  font-size: 1.5rem;
+}
+
+.profile-label h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: white;
+  margin: 0;
+}
+
+/* === Hero Box: Avatar + Info === */
+.profile-card {
+  background-color: #18202f;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.5rem;
+  margin-top: 2rem;
+}
+
+.profile-avatar {
+  width: 3rem;
+  height: 3rem;
+  background-color: #64D8CB;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.2;
+}
+
+.profile-name {
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.profile-title {
+  color: #64D8CB;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.profile-exp {
+  color: #929292;
+  font-size: 0.85rem;
+}
+
+/* === Hero Box: Contact Info === */
+.contact-row {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.contact-box {
+  background-color: #18202f;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  color: white;
+}
+
+.contact-icon {
+  color: #64D8CB;
+  margin-right: 0.75rem;
+  font-size: 1rem;
+}
+
+.contact-text {
+  color: #929292;
+}
+
+.location-box {
+  background-color: #18202f;
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  color: white;
+  margin-top: 1rem;
+}
+
+/* === Hero Box: Summary === */
+.summary-section {
+  margin-top: 1.5rem;
+}
+
+.summary-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0.75rem;
+}
+
+.summary-box {
+  background-color: #18202f;
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+}
+
+.summary-box p {
+  font-size: 0.9rem;
+  color: #cfcfcf;
+  margin: 0;
+  line-height: 1.5;
+}
+
+
+/* === Modal Styles === */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 2rem;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #111827;
+    border: 2px solid #18202f;
+    border-radius: 1rem;
+    padding: 2rem;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.modal-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.modal-title .emoji {
+    font-size: 1.5rem;
+}
+
+.modal-title h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: white;
+    margin: 0;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: #929292;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+    transition: color 0.2s ease;
+}
+
+.close-btn:hover {
+    color: white;
+}
+
+/* Profile editor */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-label {
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.form-input {
+    background-color: #18202f;
+    border: 1px solid #2d3748;
+    color: white;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: border-color 0.2s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #64D8CB;
+}
+
+.form-textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.profile-header .primary-action {
+    width: auto;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: #64D8CB;
+    color: #111827;
+}
+
+.btn-primary:hover {
+    background-color: #44b2a9;
+}
+
+.btn-secondary {
+    background-color: #18202f;
+    color: #929292;
+}
+
+.btn-secondary:hover {
+    background-color: #1f2735;
+}
+
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+    }
+}
+
+/* === Sidebar Container === */
+.profile-sidebar {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; 
+}
+
+/* === Quick Actions Box === */
+.quick-actions-box {
+  background-color: #111827;
+  border: 2px solid #18202f;
+  padding: 2rem;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-direction: row;
+}
+
+.quick-actions-box h3 {
+  font-size: 1.1rem;
+  color: white;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.sidebar-actions {
+  margin-top: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* === Messenger Box === */
+.messenger-box {
+  background-color: #111827;
+  border: 2px solid #18202f;
+  padding: 2rem;
+  border-radius: 1rem;
+  color: #929292;
+  font-size: 0.95rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.messenger-box h3 {
+  font-size: 1.1rem;
+  color: white;
+ margin: 0; /* reset spacing */
+  padding-bottom: 1.5rem; /* matches spacing feel of sidebar-header */
+  flex-shrink: 0;
+}
+
+.message-preview {
+  display: flex;
+  align-items: center;
+  background-color: #18202f;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.business-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: #64D8CB;
+  color: #0a0a0a;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-right: 1rem;
+}
+
+.message-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.business-name {
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.message-snippet {
+  color: #929292;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.open-messenger-button {
+  width: 100%;
+  margin-top: 1rem;
+  background-color: #64D8CB;
+  color: #111827;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.open-messenger-button:hover {
+  background-color: #52c2b8;
+}
+</style>
+
+</head>
+
+
+  <nav class="navbar">
+  <div class="navbar-logo">
+    🏛️ Agora
+  </div>
+
+<div class="navbar-account-buttons">
+  <span class="nav-text">Welcome Back, Alexandra</span>
+  <!-- Divider -->
+  <div class="nav-divider"></div>
+
+  <a href="index.html" class="nav-account-button">Sign Out</a>
+</div>
+
+</nav>
+  
+<div class="section-header">
+  <div class="section-left">
+    <h1>Your Professional Profile</h1>
+    <p>Manage your information and track your career progress all in one place.</p>
+  </div>
+  <div class="section-right">
+    <div class="progress-text">
+      <strong>94%</strong>
+      <span>Complete</span>
+    </div>
+    <div class="progress-icon">🏅</div>
+  </div>
+</div>
+
+
+<div class="profile-layout">
+ <div class="main-content">
+  <div class="profile-hero">
+    <div class="profile-header">
+      <div class="profile-label">
+        <span class="emoji">🧑‍💼</span>
+        <h2>Personal Information</h2>
+      </div>
+      <button class="primary-action" onclick="openEditModal()">Edit Profile</button>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-avatar" id="profileAvatar">AJ</div>
+      <div class="profile-details">
+        <div class="profile-name" id="profileName">Alexandra Johnson</div>
+        <div class="profile-title" id="profileTitle">Senior Product Designer</div>
+        <div class="profile-exp" id="profileExp">7 years of experience</div>
+      </div>
+    </div>
+
+    <div class="contact-row">
+      <div class="contact-box">
+        <span class="contact-icon">📧</span>
+        <span class="contact-text" id="profileEmail">alexandra.johnson@email.com</span>
+      </div>
+      <div class="contact-box">
+        <span class="contact-icon">📞</span>
+        <span class="contact-text" id="profilePhone">+1 (555) 123-4567</span>
+      </div>
+    </div>
+
+    <div class="location-box">
+      <span class="contact-icon">📍</span>
+      <span class="contact-text" id="profileLocation">Stansted, Essex</span>
+    </div>
+
+    <div class="summary-section">
+      <div class="summary-title">💼 Professional Summary</div>
+      <div class="summary-box">
+        <p id="profileSummary">
+          Creative product designer with a passion for user-centered design and digital innovation.
+          Experienced in leading cross-functional teams and delivering impactful design solutions for Fortune 500 companies.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOVED SIDEBAR INSIDE main-content -->
+  <div class="profile-sidebar">
+    <div class="quick-actions-box">
+      <div class="sidebar-header">
+        <h3>Quick Actions</h3>  
+        <button class="button">Hide Profile</button>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="primary-action" onclick="window.location.href='application.html'">
+          📄 Start New Application
+        </button>
+        <button class="secondary-action" onclick="window.location.href='view-application.html'">
+          👁️ View Application
+        </button>
+      </div>
+    </div>
+
+    <div class="messenger-box">
+      <h3>Messages</h3>
+
+      <div class="message-preview">
+        <div class="business-icon">C</div>
+        <div class="message-info">
+          <div class="business-name">Creative Studio</div>
+          <div class="message-snippet">Hey! We loved your portfolio...</div>
+        </div>
+      </div>
+
+      <div class="message-preview">
+        <div class="business-icon">T</div>
+        <div class="message-info">
+          <div class="business-name">TechWorld</div>
+          <div class="message-snippet">Can we schedule a quick call?</div>
+        </div>
+      </div>
+
+      <div class="message-preview">
+        <div class="business-icon">M</div>
+        <div class="message-info">
+          <div class="business-name">MediaZone</div>
+          <div class="message-snippet">We've sent over a contract draft.</div>
+        </div>
+      </div>
+<button class="primary-action" onclick="window.location.href='messengerfull.html'">
+  💬 Open Messenger
+</button>
+    </div>
+  </div>
+
+ </div> <!-- closes main-content -->
+</div> <!-- closes profile-layout -->
+
+
+<!-- Profile editor modal -->
+<div class="modal-overlay" id="editModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="modal-title">
+                <span class="emoji">🧑‍💼</span>
+                <h2>Edit Personal Information</h2>
+            </div>
+            <button class="close-btn" onclick="closeEditModal()">&times;</button>
+        </div>
+
+        <form id="editForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="editName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" id="editEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="text" class="form-input" id="editPhone">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Location</label>
+                    <input type="text" class="form-input" id="editLocation">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Current Role</label>
+                    <input type="text" class="form-input" id="editRole" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Experience</label>
+                    <input type="text" class="form-input" id="editExperience" placeholder="e.g., 7 years">
+                </div>
+                
+                <div class="form-group full-width">
+                    <label class="form-label">Professional Summary</label>
+                    <textarea class="form-input form-textarea" id="editSummary" rows="4"></textarea>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Profile data object to store current values
+let profileData = {
+    name: 'Alexandra Johnson',
+    title: 'Senior Product Designer',
+    experience: '7 years',
+    email: 'alexandra.johnson@email.com',
+    phone: '+1 (555) 123-4567',
+    location: 'Stansted, Essex',
+    summary: 'Creative product designer with a passion for user-centered design and digital innovation. Experienced in leading cross-functional teams and delivering impactful design solutions for Fortune 500 companies.'
+};
+
+function openEditModal() {
+    // Populate the form with current values
+    document.getElementById('editName').value = document.getElementById('profileName').textContent;
+    document.getElementById('editEmail').value = document.getElementById('profileEmail').textContent;
+    document.getElementById('editPhone').value = document.getElementById('profilePhone').textContent;
+    document.getElementById('editLocation').value = document.getElementById('profileLocation').textContent;
+    document.getElementById('editRole').value = document.getElementById('profileTitle').textContent;
+    document.getElementById('editExperience').value = document.getElementById('profileExp').textContent;
+    document.getElementById('editSummary').value = document.getElementById('profileSummary').textContent.trim();
+    
+    // Show the modal
+    document.getElementById('editModal').classList.add('active');
+}
+
+function closeEditModal() {
+    // Hide the modal
+    document.getElementById('editModal').classList.remove('active');
+}
+
+// Handle form submission
+document.getElementById('editForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Update the profile with new values
+    document.getElementById('profileName').textContent = document.getElementById('editName').value;
+    document.getElementById('profileEmail').textContent = document.getElementById('editEmail').value;
+    document.getElementById('profilePhone').textContent = document.getElementById('editPhone').value;
+    document.getElementById('profileLocation').textContent = document.getElementById('editLocation').value;
+    document.getElementById('profileTitle').textContent = document.getElementById('editRole').value;
+    document.getElementById('profileExp').textContent = document.getElementById('editExperience').value;
+    document.getElementById('profileSummary').textContent = document.getElementById('editSummary').value;
+    
+    // Update avatar initials based on name
+    const fullName = document.getElementById('editName').value;
+    const initials = fullName.split(' ').map(name => name[0]).join('').toUpperCase().substring(0, 2);
+    document.getElementById('profileAvatar').textContent = initials;
+    
+    // Close the modal
+    closeEditModal();
+});
+
+// Close modal when clicking outside of it
+document.getElementById('editModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeEditModal();
+    }
+});
+</script>
+
+</body>
+</body>
+</html>
